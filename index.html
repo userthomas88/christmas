@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="classic" data-lit="off">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08140f" />
+    <meta name="description" content="一棵可以点亮、装饰、挂照片、写祝福的圣诞树。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>我们的圣诞树</title>
+    <!-- 首屏防闪变：在任何样式与脚本之前同步恢复主题与灯串状态 -->
+    <style>
+      html {
+        background-color: #08140f;
+      }
+      html[data-theme='ice'] {
+        background-color: #061321;
+      }
+      html[data-theme='champagne'] {
+        background-color: #17120e;
+      }
+      html[data-theme='aurora'] {
+        background-color: #100a22;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('xmas.prefs.v1');
+          var prefs = raw ? JSON.parse(raw) : null;
+          var themes = ['classic', 'ice', 'champagne', 'aurora'];
+          var theme = prefs && themes.indexOf(prefs.theme) >= 0 ? prefs.theme : 'classic';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.dataset.lit = prefs && prefs.lit ? 'on' : 'off';
+        } catch (e) {
+          /* 隐私模式：忽略，走默认主题 */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

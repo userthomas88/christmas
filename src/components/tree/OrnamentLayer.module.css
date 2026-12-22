@@ -1,0 +1,58 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ornament {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale, 1));
+  transition:
+    transform 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    background 200ms var(--ease);
+  background: transparent;
+}
+
+.ornament svg {
+  width: 88%;
+  height: 88%;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+  transition: filter 200ms var(--ease);
+}
+
+.ornament:hover {
+  --scale: 1.08;
+}
+
+.ornament[data-dragging='true'] {
+  cursor: grabbing;
+  --scale: 1.14;
+  z-index: 3;
+}
+
+.ornament[data-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 18px 2px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.ornament[data-selected='true'] svg {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+@media (max-width: 640px) {
+  .ornament {
+    width: 14%;
+  }
+}
