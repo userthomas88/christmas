@@ -1,0 +1,164 @@
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 4px;
+}
+
+.halo {
+  position: absolute;
+  z-index: 0;
+  top: 2%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, var(--glow-1), transparent 65%);
+  filter: blur(18px);
+  opacity: 0.42;
+  transition: opacity 700ms var(--ease);
+  pointer-events: none;
+}
+
+.stage[data-lit='on'] .halo {
+  opacity: 1;
+  animation: halo-pulse 7s ease-in-out infinite;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 520px);
+  aspect-ratio: 400 / 520;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+
+.lightSwitch {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.lightSwitch:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.lightSwitch:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+
+.stage[data-lit='off'] .dot {
+  animation: hint-float 2.8s ease-in-out infinite;
+}
+
+.stage[data-lit='on'] .lightSwitch {
+  color: var(--muted);
+}
+
+.stage[data-lit='on'] .dot {
+  background: var(--bulb-1);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb-1) 60%, transparent);
+}
+
+.more {
+  position: relative;
+  z-index: 2;
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  padding: 6px 8px;
+}
+
+.selectedBar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-size: 13px;
+  color: var(--muted);
+  animation: fade-up 200ms var(--ease) both;
+}
+
+.selectedBar button {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 20%, transparent);
+  color: var(--text);
+  font-size: 13px;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.selectedBar button:hover {
+  background: color-mix(in srgb, var(--danger) 34%, transparent);
+}
+
+@media (max-width: 899px) {
+  .lightSwitch {
+    position: sticky;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 142px);
+    z-index: 8;
+  }
+
+  .frame {
+    width: min(100%, 390px);
+  }
+}
+
+@media (max-width: 640px) {
+  .frame {
+    width: min(100%, 300px);
+  }
+
+  .lightSwitch {
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .selectedBar {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+    padding: 8px 10px;
+  }
+}

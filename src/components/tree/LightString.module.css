@@ -1,0 +1,39 @@
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bulb {
+  position: absolute;
+  width: clamp(5px, 1.9%, 9px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(180, 196, 186, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  opacity: 0.55;
+  transition:
+    background-color 420ms var(--ease) var(--delay),
+    box-shadow 420ms var(--ease) var(--delay),
+    opacity 420ms var(--ease) var(--delay),
+    transform 420ms var(--ease) var(--delay);
+}
+
+:global(html[data-lit='on']) .bulb {
+  background: var(--bulb-color);
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow:
+    0 0 7px 2px color-mix(in srgb, var(--bulb-color) 62%, transparent),
+    0 0 18px 6px color-mix(in srgb, var(--bulb-color) 28%, transparent);
+  animation: bulb-flicker 4.6s ease-in-out infinite;
+  animation-delay: calc(var(--delay) + 900ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,74 @@
+.dialog {
+  margin: auto;
+  padding: 0;
+  border-radius: 22px;
+  background: transparent;
+  z-index: 90;
+}
+
+.panel {
+  width: min(420px, calc(100vw - 40px));
+  padding: 26px 24px 20px;
+  border-radius: 22px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-solid);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: fade-up 220ms var(--ease) both;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.description {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions button {
+  min-height: var(--tap);
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.actions button:active {
+  transform: scale(0.97);
+}
+
+.cancel {
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+}
+
+.cancel:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.confirm {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.confirm:hover {
+  background: var(--accent-2);
+}
+
+.confirm[data-danger='true'] {
+  background: color-mix(in srgb, var(--danger) 82%, #ffffff 8%);
+  color: #2a0f0a;
+}

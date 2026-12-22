@@ -1,0 +1,104 @@
+.page {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: color-mix(in srgb, var(--danger) 26%, var(--surface-solid));
+  border-bottom: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.shell {
+  position: relative;
+  z-index: 3;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(22px, 3.4vw, 46px) clamp(16px, 4vw, 48px) 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-areas:
+    'stage side'
+    'gallery gallery'
+    'footer footer';
+  column-gap: clamp(22px, 3.2vw, 52px);
+  row-gap: 24px;
+  align-items: start;
+}
+
+.stageCol {
+  grid-area: stage;
+  align-self: stretch;
+}
+
+/* 右栏比树高时，滚动过程中让树保持在视口内（父级已撑满整行，不会压到回顾区） */
+.stageSticky {
+  position: sticky;
+  top: 24px;
+}
+
+.sideCol {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.headerArea {
+  padding-top: 4px;
+}
+
+.galleryArea {
+  grid-area: gallery;
+  margin-top: clamp(6px, 1vw, 16px);
+}
+
+.footerArea {
+  grid-area: footer;
+}
+
+@media (max-width: 899px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'header'
+      'stage'
+      'gallery'
+      'greeting'
+      'footer';
+    row-gap: 18px;
+    padding: 18px 14px 168px;
+  }
+
+  .sideCol {
+    display: contents;
+  }
+
+  .headerArea {
+    grid-area: header;
+    padding-top: 0;
+  }
+
+  .controlsArea {
+    display: contents;
+  }
+
+  .greetingArea {
+    grid-area: greeting;
+  }
+
+  .stageCol {
+    position: static;
+  }
+
+  .stageSticky {
+    position: static;
+  }
+}
